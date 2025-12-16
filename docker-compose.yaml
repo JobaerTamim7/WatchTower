@@ -1,0 +1,42 @@
+volumes:
+  data-volume:
+
+
+services:
+  server:
+    build: ./log_monitor_backend
+    environment:
+      - DB_PATH=/data/log_monitor.db
+    container_name: log-server
+    ports:
+      - "8888:8888"
+    volumes:
+      - /Volumes/Tamim-Adata-512/Projects/log_monitor/data:/data
+    networks:
+      - fullstack-network
+
+    restart: unless-stopped
+  client:
+    build: 
+      context: ./log_monitor_frontend
+      args:
+        - NEXT_PUBLIC_API_URL=http://localhost:8888
+    container_name: log-client
+
+    ports:
+      - "3000:3000"
+    networks:
+      - fullstack-network
+
+    depends_on:
+      - server
+
+    restart: unless-stopped
+
+networks:
+  fullstack-network:
+    driver: bridge
+    ipam:
+      config:
+        - subnet: 10.0.0.0/16
+          gateway: 10.0.0.1

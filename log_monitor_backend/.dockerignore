@@ -1,0 +1,16 @@
+.pytest_cache/
+__pycache__/
+*.py[oc]
+.devdbrc
+
+.venv
+*.lock
+*.drawio
+
+build/
+dist/
+wheels/
+*.egg-info
+
+.env
+.python-version
