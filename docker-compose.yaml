@@ -1,17 +1,13 @@
-volumes:
-  data-volume:
-
-
 services:
   server:
     build: ./log_monitor_backend
     environment:
-      - DB_PATH=/data/log_monitor.db
+      - DB_DIR_PATH=/data
     container_name: log-server
     ports:
       - "8888:8888"
     volumes:
-      - /Volumes/Tamim-Adata-512/Projects/log_monitor/data:/data
+      - /Volumes/Tamim-Adata-512/Projects/Full-stack/log_monitor/data:/data
     networks:
       - fullstack-network
 

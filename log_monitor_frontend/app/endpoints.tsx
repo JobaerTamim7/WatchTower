@@ -1,4 +1,4 @@
 const BASE_URL = process.env.NEXT_PUBLIC_API_URL
-const LOG_STREAM_ENDPOINT = `${BASE_URL}/logs/stream`
+export const LOG_STREAM_ENDPOINT = `${BASE_URL}/logs/stream/`
+export const ALL_PROJECTS = `${BASE_URL}/logs/projects`
 
-export {LOG_STREAM_ENDPOINT}

@@ -1,4 +1,4 @@
-import LogStream from "./components/LogStream";
+import LogStream from "./components/LogStream/LogStream";
 
 export default function Home() {
   return (
